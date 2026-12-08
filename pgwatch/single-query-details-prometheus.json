@@ -1102,13 +1102,13 @@
           "type": "grafana-amazonprometheus-datasource"
          
         },
-        "definition": "label_values(pgwatch_stat_statements_calls, dbname)",
+        "definition": "label_values(pgwatch_stat_statements_calls{source_region=\"$source_region\"}, dbname)",
         "includeAll": false,
         "label": "Database",
         "name": "dbname",
         "options": [],
         "query": {
-          "query": "label_values(pgwatch_stat_statements_calls, dbname)",
+          "query": "label_values(pgwatch_stat_statements_calls{source_region=\"$source_region\"}, dbname)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,

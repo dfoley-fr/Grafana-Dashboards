@@ -869,12 +869,12 @@
           "default": true,
           "type": "grafana-amazonprometheus-datasource"
         },
-        "definition": "label_values(dbname)",
+        "definition": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
         "includeAll": false,
         "name": "dbname",
         "options": [],
         "query": {
-          "query": "label_values(dbname)",
+          "query": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,
