@@ -112,6 +112,7 @@
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
        
+
       },
           "exemplar": true,
           "expr": "avg(rate(pgwatch_db_stats_xact_commit{dbname='$dbname'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{dbname='$dbname'}[$agg_interval]))",
@@ -120,6 +121,9 @@
           "refId": "A"
         },
         {
+
+
+          
       "datasource": {
         "type": "grafana-amazonprometheus-datasource"
        
@@ -730,6 +734,22 @@
   ],
   "templating": {
     "list": [
+       {
+        "datasource": {
+          "type": "grafana-amazonprometheus-datasource"
+        },
+        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "includeAll": false,
+        "label": "Source Region",
+        "multi": false,
+        "name": "source_region",
+        "options": [],
+        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
       {
         "current": {
           "text": "demo",
