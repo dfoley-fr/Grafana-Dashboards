@@ -44,7 +44,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -94,7 +94,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(topk($top, pgwatch_table_stats_total_relation_size_b{dbname='$dbname'})) by (table_full_name)",
+          "expr": "max(topk($top, pgwatch_table_stats_total_relation_size_b{dbname='$dbname', source_region='$source_region'})) by (table_full_name)",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -144,7 +144,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -193,7 +193,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(topk($top, pgwatch_table_stats_table_size_b{dbname='$dbname'})) by (table_full_name)",
+          "expr": "max(topk($top, pgwatch_table_stats_table_size_b{dbname='$dbname', source_region='$source_region'})) by (table_full_name)",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -243,7 +243,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -294,7 +294,7 @@
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "topk(3, max(delta(pgwatch_table_stats_total_relation_size_b{dbname='$dbname'}[$__interval])) by (table_full_name))",
+          "expr": "topk(3, max(delta(pgwatch_table_stats_total_relation_size_b{dbname='$dbname', source_region='$source_region'}[$__interval])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": false,
@@ -342,7 +342,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -392,7 +392,7 @@
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname',table_size_cardinality_mb=~\"3|4|5|6|7|8|9\"}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname', source_region='$source_region', table_size_cardinality_mb=~\"3|4|5|6|7|8|9\"}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -441,7 +441,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -491,7 +491,7 @@
        
       },
           "exemplar": true,
-          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname'}[$__range])) by (table_full_name))",
+          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -540,7 +540,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -590,7 +590,7 @@
        
       },
           "exemplar": true,
-          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname'}[$__range])) by (table_full_name))",
+          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -639,7 +639,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -689,7 +689,7 @@
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname'}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -738,7 +738,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -800,7 +800,7 @@
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname'}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -849,7 +849,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
             }
           ],
           "mappings": [],
@@ -899,7 +899,7 @@
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname'}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -936,6 +936,22 @@
   ],
   "templating": {
     "list": [
+       {
+        "datasource": {
+          "type": "grafana-amazonprometheus-datasource"
+        },
+        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "includeAll": false,
+        "label": "Source Region",
+        "multi": false,
+        "name": "source_region",
+        "options": [],
+        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
       {
         "current": {
           "text": "demo",
