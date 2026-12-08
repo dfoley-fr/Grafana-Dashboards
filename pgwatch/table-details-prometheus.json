@@ -113,7 +113,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
           "interval": "",
           "legendFormat": "INS",
           "refId": "A"
@@ -124,7 +124,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "UPD",
@@ -136,7 +136,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "DEL",
@@ -238,7 +238,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
           "interval": "",
           "legendFormat": "seq_scan",
           "refId": "A"
@@ -340,7 +340,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(pgwatch_table_stats_table_size_b{dbname='$dbname',table_full_name=\"$table\"})",
+          "expr": "max(pgwatch_table_stats_table_size_b{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"})",
           "interval": "",
           "legendFormat": "table_size",
           "refId": "A"
@@ -351,7 +351,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(pgwatch_table_stats_total_relation_size_b{dbname='$dbname',table_full_name=\"$table\"})",
+          "expr": "max(pgwatch_table_stats_total_relation_size_b{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"})",
           "hide": false,
           "interval": "",
           "legendFormat": "total_relation_size",
@@ -478,7 +478,7 @@
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "100 * increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval]) / (increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval]) + increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "100 * increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]) / (increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]) + increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "heap",
@@ -491,7 +491,7 @@
        
       },
           "exemplar": true,
-          "expr": "100 * max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])) / max((increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])))",
+          "expr": "100 * max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) / max((increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "idx",
@@ -503,7 +503,7 @@
        
       },
           "exemplar": true,
-          "expr": "100 * max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])))",
+          "expr": "100 * max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "toast",
@@ -515,7 +515,7 @@
        
       },
           "exemplar": true,
-          "expr": "100 * max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$agg_interval])))",
+          "expr": "100 * max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "tidx",
@@ -640,7 +640,7 @@
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
           "interval": "",
           "legendFormat": "heap",
           "range": true,
@@ -653,7 +653,7 @@
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "idx",
@@ -667,7 +667,7 @@
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "toast",
@@ -681,7 +681,7 @@
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname',table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname',table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "tidx",
@@ -753,7 +753,7 @@
        
       },
           "exemplar": true,
-          "expr": "pgwatch_table_stats_seconds_since_last_vacuum{dbname='$dbname',table_full_name=\"$table\"}",
+          "expr": "pgwatch_table_stats_seconds_since_last_vacuum{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -824,7 +824,7 @@
        
       },
           "exemplar": true,
-          "expr": "pgwatch_table_stats_seconds_since_last_analyze{dbname='$dbname',table_full_name=\"$table\"}",
+          "expr": "pgwatch_table_stats_seconds_since_last_analyze{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -844,6 +844,22 @@
   ],
   "templating": {
     "list": [
+       {
+        "datasource": {
+          "type": "grafana-amazonprometheus-datasource"
+        },
+        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "includeAll": false,
+        "label": "Source Region",
+        "multi": false,
+        "name": "source_region",
+        "options": [],
+        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
       {
         "current": {
           "text": "demo",
@@ -875,12 +891,12 @@
           "default": true,
           "type": "grafana-amazonprometheus-datasource"
         },
-        "definition": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\"}, table_full_name) ",
+        "definition": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\", source_region=~\"$source_region\"}, table_full_name) ",
         "includeAll": false,
         "name": "table",
         "options": [],
         "query": {
-          "query": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\"}, table_full_name) ",
+          "query": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\", source_region=~\"$source_region\"}, table_full_name) ",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,
