@@ -1192,9 +1192,9 @@
           "type": "grafana-amazonprometheus-datasource"
         },
         "definition": "label_values(pgwatch_stat_statements_calls, source_region)",
-        "includeAll": true,
+        "includeAll": false,
         "label": "Source Region",
-        "multi": true,
+        "multi": false,
         "name": "source_region",
         "options": [],
         "query": "label_values(pgwatch_stat_statements_calls, source_region)",
