@@ -3577,9 +3577,9 @@
         },
         "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
         "hide": "dontHide",
-        "includeAll": true,
+        "includeAll": false,
         "label": "Source Region",
-        "multi": true,
+        "multi": false,
         "name": "source_region",
         "options": [],
         "query": {
