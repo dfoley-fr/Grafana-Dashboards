@@ -124,7 +124,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
           "legendFormat": "{{dbname}} - QPS",
           "refId": "A"
         }
@@ -193,12 +193,12 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "sum(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
+          "expr": "sum(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
           "legendFormat": "Total QPS",
           "refId": "A"
         },
         {
-          "expr": "avg(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
+          "expr": "avg(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
           "legendFormat": "Avg QPS per Query",
           "refId": "B"
         }
@@ -328,21 +328,21 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "topk(20, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval])))",
+          "expr": "topk(20, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
           "format": "table",
           "instant": true,
           "legendFormat": "Calls/sec",
           "refId": "A"
         },
         {
-          "expr": "pgwatch_stat_statements_calls{dbname=~\"$dbname\"}",
+          "expr": "pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}",
           "format": "table",
           "instant": true,
           "legendFormat": "Total Calls",
           "refId": "B"
         },
         {
-          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\"}",
+          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}",
           "format": "table",
           "instant": true,
           "legendFormat": "Avg Time (ms)",
@@ -482,7 +482,7 @@
       },
       "targets": [
         {
-          "expr": "topk(5, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval])))",
+          "expr": "topk(5, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
           "legendFormat": "{{dbname}} - Query {{queryid}}",
           "refId": "A"
         }
@@ -549,7 +549,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
           "legendFormat": "{{dbname}}",
           "refId": "A"
         }
@@ -683,28 +683,28 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "topk(15, (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]) / (rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\"}[$agg_interval]) + 0.01)) > 10)",
+          "expr": "topk(15, (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]) / (rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]) + 0.01)) > 10)",
           "format": "table",
           "instant": true,
           "legendFormat": "Efficiency Ratio",
           "refId": "A"
         },
         {
-          "expr": "rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval])",
+          "expr": "rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])",
           "format": "table",
           "instant": true,
           "legendFormat": "Calls/sec",
           "refId": "B"
         },
         {
-          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\"}",
+          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}",
           "format": "table",
           "instant": true,
           "legendFormat": "Avg Time (ms)",
           "refId": "C"
         },
         {
-          "expr": "rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\"}[$agg_interval])",
+          "expr": "rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])",
           "format": "table",
           "instant": true,
           "legendFormat": "Total Time (ms/sec)",
@@ -753,6 +753,22 @@
   ],
   "templating": {
     "list": [
+       {
+        "datasource": {
+          "type": "grafana-amazonprometheus-datasource"
+        },
+        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "includeAll": false,
+        "label": "Source Region",
+        "multi": false,
+        "name": "source_region",
+        "options": [],
+        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
       {
         "current": {
           "selected": false,
