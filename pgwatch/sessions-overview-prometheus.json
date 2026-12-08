@@ -115,7 +115,7 @@
 
       },
           "exemplar": true,
-          "expr": "avg(rate(pgwatch_db_stats_xact_commit{dbname='$dbname'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{dbname='$dbname'}[$agg_interval]))",
+          "expr": "avg(rate(pgwatch_db_stats_xact_commit{dbname='$dbname', source_region='$source_region'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "TPS",
           "refId": "A"
@@ -129,7 +129,7 @@
        
       },
           "exemplar": true,
-          "expr": "avg(rate(pgwatch_stat_statements_calls_calls{dbname='$dbname'}[$agg_interval]))",
+          "expr": "avg(rate(pgwatch_stat_statements_calls_calls{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "QPS",
@@ -310,7 +310,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_total{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_total{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Total",
           "refId": "A"
@@ -321,7 +321,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_active{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_active{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Active",
@@ -333,7 +333,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(pgwatch_backends_max_connections{dbname='$dbname'})",
+          "expr": "max(pgwatch_backends_max_connections{dbname='$dbname', source_region='$source_region'})",
           "hide": false,
           "interval": "",
           "legendFormat": "max_connections",
@@ -345,7 +345,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_waiting{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_waiting{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Waiting",
@@ -357,7 +357,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_idleintransaction{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_idleintransaction{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Idle in TX",
@@ -369,7 +369,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_db_stats_deadlocks{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_db_stats_deadlocks{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Deadlocks",
@@ -502,7 +502,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_query_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_query_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest query ",
           "refId": "A"
@@ -513,7 +513,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_query_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_query_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Avg. query",
@@ -552,7 +552,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_tx_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_tx_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest TX",
           "refId": "A"
@@ -563,7 +563,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_tx_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_tx_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Avg. TX",
@@ -602,7 +602,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_session_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_session_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest session",
           "refId": "A"
@@ -613,7 +613,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_session_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_session_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Avg. session",
@@ -652,7 +652,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_waiting_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_waiting_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest wait duration",
           "refId": "A"
@@ -663,7 +663,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_waiting_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_waiting_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "instant": false,
           "interval": "",
@@ -702,7 +702,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_longest_autovacuum_seconds{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_longest_autovacuum_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "AV duration",
@@ -714,7 +714,7 @@
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_av_workers{dbname='$dbname'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_av_workers{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Active AV workers",
