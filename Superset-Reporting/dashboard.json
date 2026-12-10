@@ -50,6 +50,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -116,6 +117,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -183,6 +185,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -249,6 +252,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -315,6 +319,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -381,6 +386,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -445,6 +451,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -510,6 +517,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -572,6 +580,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -589,6 +598,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -606,6 +616,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -670,6 +681,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -732,6 +744,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -794,6 +807,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -857,6 +871,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -877,6 +892,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -897,6 +913,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1034,6 +1051,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1096,6 +1114,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1113,6 +1132,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1130,6 +1150,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1192,6 +1213,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1255,6 +1277,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1322,6 +1345,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1384,6 +1408,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1446,6 +1471,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1507,6 +1533,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1569,6 +1596,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1627,6 +1655,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1689,6 +1718,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1751,6 +1781,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1813,6 +1844,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1874,6 +1906,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -1941,6 +1974,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2004,6 +2038,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2071,6 +2106,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2133,6 +2169,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2194,6 +2231,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2257,6 +2295,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2324,6 +2363,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2386,6 +2426,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2447,6 +2488,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2510,6 +2552,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2577,6 +2620,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2594,6 +2638,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2656,6 +2701,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2718,6 +2764,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2781,6 +2828,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2843,6 +2891,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2906,6 +2955,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -2968,6 +3018,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -3037,6 +3088,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -3097,6 +3149,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -3157,6 +3210,7 @@
                   "spec": {
                     "query": {
                       "kind": "DataQuery",
+                      "datasource": { "name": "${datasource}" },
                       "group": "grafana-amazonprometheus-datasource",
                       "version": "v0",
                       "spec": {
@@ -3768,7 +3822,8 @@
       {
         "kind": "DatasourceVariable",
         "spec": {
-          "name": "DS_PROMETHEUS",
+          "name": "datasource",
+          "label": "Data source",
           "pluginId": "grafana-amazonprometheus-datasource",
           "refresh": "onDashboardLoad",
           "regex": "",
