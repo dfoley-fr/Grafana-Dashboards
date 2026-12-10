@@ -38,13 +38,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(rate(pgwatch_db_stats_xact_commit{source_region='$source_region',dbname='$dbname'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(rate(pgwatch_db_stats_xact_commit{dbname='$dbname'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "$agg_interval",
                       "intervalFactor": 1,
@@ -136,13 +136,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(rate(pgwatch_stat_statements_calls_calls{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(rate(pgwatch_stat_statements_calls_calls{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -235,13 +235,13 @@
                   "refId": "B",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(increase(pgwatch_stat_statements_calls_total_time{source_region='$source_region',dbname='$dbname'}[$agg_interval])) / avg(increase(pgwatch_stat_statements_calls_calls{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(increase(pgwatch_stat_statements_calls_total_time{dbname='$dbname'}[$agg_interval])) / avg(increase(pgwatch_stat_statements_calls_calls{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -336,13 +336,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(delta(pgwatch_db_size_size_b{source_region='$source_region',dbname='$dbname'}[1h]))",
+                      "expr": "avg(delta(pgwatch_db_size_size_b{dbname='$dbname'}[1h]))",
                       "format": "time_series",
                       "interval": "$agg_interval",
                       "intervalFactor": 1,
@@ -439,13 +439,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(pgwatch_db_stats_numbackends{source_region='$source_region',dbname='$dbname'})",
+                      "expr": "avg(pgwatch_db_stats_numbackends{dbname='$dbname'})",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -543,13 +543,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(rate(pgwatch_db_stats_temp_bytes{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(rate(pgwatch_db_stats_temp_bytes{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "$agg_interval",
                       "intervalFactor": 1,
@@ -644,13 +644,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(increase(pgwatch_db_stats_tup_inserted{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(increase(pgwatch_db_stats_tup_inserted{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -669,13 +669,13 @@
                   "refId": "B",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(increase(pgwatch_db_stats_tup_updated{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(increase(pgwatch_db_stats_tup_updated{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -692,13 +692,13 @@
                   "refId": "C",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(increase(pgwatch_db_stats_tup_deleted{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(increase(pgwatch_db_stats_tup_deleted{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -820,13 +820,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "100 * avg(increase(pgwatch_db_stats_blks_hit{source_region='$source_region',dbname='$dbname'}[$agg_interval])) / (avg(increase(pgwatch_db_stats_blks_hit{source_region='$source_region',dbname='$dbname'}[$agg_interval])) + avg(increase(pgwatch_db_stats_blks_read{source_region='$source_region',dbname='$dbname'}[$agg_interval])))",
+                      "expr": "100 * avg(increase(pgwatch_db_stats_blks_hit{dbname='$dbname'}[$agg_interval])) / (avg(increase(pgwatch_db_stats_blks_hit{dbname='$dbname'}[$agg_interval])) + avg(increase(pgwatch_db_stats_blks_read{dbname='$dbname'}[$agg_interval])))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -843,13 +843,13 @@
                   "refId": "B",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "100 * avg(increase(pgwatch_db_stats_xact_rollback{source_region='$source_region',dbname='$dbname'}[$agg_interval])) / (avg(increase(pgwatch_db_stats_xact_rollback{source_region='$source_region',dbname='$dbname'}[$agg_interval])) + avg(increase(pgwatch_db_stats_xact_commit{source_region='$source_region',dbname='$dbname'}[$agg_interval])))",
+                      "expr": "100 * avg(increase(pgwatch_db_stats_xact_rollback{dbname='$dbname'}[$agg_interval])) / (avg(increase(pgwatch_db_stats_xact_rollback{dbname='$dbname'}[$agg_interval])) + avg(increase(pgwatch_db_stats_xact_commit{dbname='$dbname'}[$agg_interval])))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -989,13 +989,13 @@
                   "refId": "B",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "max(avg_over_time(pgwatch_backends_total{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "max(avg_over_time(pgwatch_backends_total{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1012,13 +1012,13 @@
                   "refId": "D",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "max(max_over_time(pgwatch_backends_active{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "max(max_over_time(pgwatch_backends_active{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1035,13 +1035,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "max(max_over_time(pgwatch_backends_waiting{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "max(max_over_time(pgwatch_backends_waiting{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1058,13 +1058,13 @@
                   "refId": "E",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "max(max_over_time(pgwatch_backends_idleintransaction{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "max(max_over_time(pgwatch_backends_idleintransaction{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1081,13 +1081,13 @@
                   "refId": "C",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "max(increase(pgwatch_db_stats_deadlocks{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "max(increase(pgwatch_db_stats_deadlocks{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1242,13 +1242,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(rate(pgwatch_wal_xlog_location_b{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(rate(pgwatch_wal_xlog_location_b{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1265,13 +1265,13 @@
                   "refId": "B",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(pgwatch_db_size_size_b{source_region='$source_region',dbname='$dbname'})",
+                      "expr": "avg(pgwatch_db_size_size_b{dbname='$dbname'})",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1459,13 +1459,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "max(max_over_time(pgwatch_locks_mode_count{source_region='$source_region',dbname='$dbname',lockmode=~\".*Exclusive.*\"}[$agg_interval])) by (lockmode)",
+                      "expr": "max(max_over_time(pgwatch_locks_mode_count{dbname='$dbname',lockmode=~\".*Exclusive.*\"}[$agg_interval])) by (lockmode)",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1589,13 +1589,13 @@
                   "refId": "B",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(increase(pgwatch_stat_statements_calls_total_time{source_region='$source_region',dbname='$dbname'}[$agg_interval])) / avg(increase(pgwatch_stat_statements_calls_calls{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(increase(pgwatch_stat_statements_calls_total_time{dbname='$dbname'}[$agg_interval])) / avg(increase(pgwatch_stat_statements_calls_calls{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1748,13 +1748,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(rate(pgwatch_db_stats_xact_commit{source_region='$source_region',dbname='$dbname'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(rate(pgwatch_db_stats_xact_commit{dbname='$dbname'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1771,13 +1771,13 @@
                   "refId": "B",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "avg(rate(pgwatch_stat_statements_calls_calls{source_region='$source_region',dbname='$dbname'}[$agg_interval]))",
+                      "expr": "avg(rate(pgwatch_stat_statements_calls_calls{dbname='$dbname'}[$agg_interval]))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -1901,13 +1901,13 @@
                   "refId": "A",
                   "query": {
                     "datasource": {
-                      "name": "afq6r85ebh6v4c"
+                      "name": "${datasource}"
                     },
                     "group": "grafana-amazonprometheus-datasource",
                     "kind": "DataQuery",
                     "spec": {
                       "exemplar": true,
-                      "expr": "sum(max(increase(pgwatch_table_stats_seq_scan{source_region='$source_region',dbname='$dbname',table_size_cardinality_mb=~\"3|4|5|6|7|8\"}[$agg_interval])) by (table_full_name))",
+                      "expr": "sum(max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname',table_size_cardinality_mb=~\"3|4|5|6|7|8\"}[$agg_interval])) by (table_full_name))",
                       "format": "time_series",
                       "interval": "",
                       "intervalFactor": 1,
@@ -2266,38 +2266,23 @@
   "title": "2. Database Overview (Prometheus)",
   "variables": [
     {
-      "kind": "QueryVariable",
+      "kind": "DatasourceVariable",
       "spec": {
         "allowCustomValue": true,
         "current": {
           "text": "",
           "value": ""
         },
-        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
         "hide": "dontHide",
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": {
-          "datasource": {
-            "name": "afq6r85ebh6v4c"
-          },
-          "group": "grafana-amazonprometheus-datasource",
-          "kind": "DataQuery",
-          "spec": {
-            "qryType": 1,
-            "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
-            "refId": "StandardVariableQuery"
-          },
-          "version": "v0"
-        },
+        "pluginId": "grafana-amazonprometheus-datasource",
         "refresh": "onDashboardLoad",
         "regex": "",
-        "regexApplyTo": "value",
-        "skipUrlSync": false,
-        "sort": "alphabeticalAsc"
+        "skipUrlSync": false
       }
     },
     {
@@ -2308,7 +2293,7 @@
           "text": "Fusion",
           "value": "Fusion"
         },
-        "definition": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_db_stats_xact_commit, dbname)",
         "hide": "dontHide",
         "includeAll": false,
         "label": "Database",
@@ -2317,13 +2302,13 @@
         "options": [],
         "query": {
           "datasource": {
-            "name": "afq6r85ebh6v4c"
+            "name": "${datasource}"
           },
           "group": "grafana-amazonprometheus-datasource",
           "kind": "DataQuery",
           "spec": {
             "qryType": 1,
-            "query": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+            "query": "label_values(pgwatch_db_stats_xact_commit, dbname)",
             "refId": "StandardVariableQuery"
           },
           "version": "v0"

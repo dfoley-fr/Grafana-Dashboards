@@ -37,7 +37,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -82,7 +83,7 @@
           "links": [
             {
               "title": "View Query Details",
-              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-source_region=${__field.labels.source_region}&var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
+              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -133,12 +134,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-amazonprometheus-datasource"
+            "type": "grafana-amazonprometheus-datasource",
+            "uid": "${datasource}"
           },
-          "expr": "topk($top_n, rate(pgwatch_stat_statements_calls{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]))",
+          "expr": "topk($top_n, rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$__rate_interval]))",
           "instant": false,
           "interval": "3m",
-          "legendFormat": "{{source_region}} / QueryID: {{queryid}}",
+          "legendFormat": "QueryID: {{queryid}}",
           "range": true,
           "refId": "A"
         }
@@ -148,7 +150,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -193,7 +196,7 @@
           "links": [
             {
               "title": "View Query Details",
-              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-source_region=${__field.labels.source_region}&var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
+              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -244,12 +247,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-amazonprometheus-datasource"
+            "type": "grafana-amazonprometheus-datasource",
+            "uid": "${datasource}"
           },
-          "expr": "topk($top_n, rate(pgwatch_stat_statements_total_time{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]))",
+          "expr": "topk($top_n, rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\"}[$__rate_interval]))",
           "instant": false,
           "interval": "3m",
-          "legendFormat": "{{source_region}} / QueryID: {{queryid}}",
+          "legendFormat": "QueryID: {{queryid}}",
           "range": true,
           "refId": "A"
         }
@@ -259,7 +263,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -304,7 +309,7 @@
           "links": [
             {
               "title": "View Query Details",
-              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-source_region=${__field.labels.source_region}&var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
+              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -355,12 +360,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-amazonprometheus-datasource"
+            "type": "grafana-amazonprometheus-datasource",
+            "uid": "${datasource}"
           },
-          "expr": "topk($top_n, rate(pgwatch_stat_statements_total_time{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval])/rate(pgwatch_stat_statements_calls{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]))",
+          "expr": "topk($top_n, rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\"}[$__rate_interval])/rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$__rate_interval]))",
           "instant": false,
           "interval": "3m",
-          "legendFormat": "{{source_region}} / QueryID: {{queryid}}",
+          "legendFormat": "QueryID: {{queryid}}",
           "range": true,
           "refId": "A"
         }
@@ -370,7 +376,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "shared_blks_read",
       "fieldConfig": {
@@ -416,7 +423,7 @@
           "links": [
             {
               "title": "View Query Details",
-              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-source_region=${__field.labels.source_region}&var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
+              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -467,12 +474,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-amazonprometheus-datasource"
+            "type": "grafana-amazonprometheus-datasource",
+            "uid": "${datasource}"
           },
-          "expr": "topk($top_n, \n  rate(pgwatch_stat_statements_shared_blks_read{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n)",
+          "expr": "topk($top_n, \n  rate(pgwatch_stat_statements_shared_blks_read{dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n)",
           "instant": false,
           "interval": "3m",
-          "legendFormat": "{{source_region}} / QueryID: {{queryid}}",
+          "legendFormat": "QueryID: {{queryid}}",
           "range": true,
           "refId": "A"
         }
@@ -482,7 +490,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "shared_blks_hit / (shared_blks_hit + shared_blks_read)\n\nNot the lowest at all, but the lowest among the top ~100 queries returned by the `stat_statements` metric",
       "fieldConfig": {
@@ -528,7 +537,7 @@
           "links": [
             {
               "title": "View Query Details",
-              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-source_region=${__field.labels.source_region}&var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
+              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -579,12 +588,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-amazonprometheus-datasource"
+            "type": "grafana-amazonprometheus-datasource",
+            "uid": "${datasource}"
           },
-          "expr": "bottomk($top_n, \n  rate(pgwatch_stat_statements_shared_blks_hit{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval])\n  /\n  (\n    rate(pgwatch_stat_statements_shared_blks_hit{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval])\n    +\n    rate(pgwatch_stat_statements_shared_blks_read{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval])\n  )\n)",
+          "expr": "bottomk($top_n, \n  rate(pgwatch_stat_statements_shared_blks_hit{dbname=~\"$dbname\"}[$__rate_interval])\n  /\n  (\n    rate(pgwatch_stat_statements_shared_blks_hit{dbname=~\"$dbname\"}[$__rate_interval])\n    +\n    rate(pgwatch_stat_statements_shared_blks_read{dbname=~\"$dbname\"}[$__rate_interval])\n  )\n)",
           "instant": false,
           "interval": "3m",
-          "legendFormat": "{{source_region}} / QueryID: {{queryid}}",
+          "legendFormat": "QueryID: {{queryid}}",
           "range": true,
           "refId": "A"
         }
@@ -594,7 +604,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "shared_blks_written",
       "fieldConfig": {
@@ -640,7 +651,7 @@
           "links": [
             {
               "title": "View Query Details",
-              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-source_region=${__field.labels.source_region}&var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
+              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -691,12 +702,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-amazonprometheus-datasource"
+            "type": "grafana-amazonprometheus-datasource",
+            "uid": "${datasource}"
           },
-          "expr": "topk($top_n, \n  rate(pgwatch_stat_statements_shared_blks_written{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n)",
+          "expr": "topk($top_n, \n  rate(pgwatch_stat_statements_shared_blks_written{dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n)",
           "instant": false,
           "interval": "3m",
-          "legendFormat": "{{source_region}} / QueryID: {{queryid}}",
+          "legendFormat": "QueryID: {{queryid}}",
           "range": true,
           "refId": "A"
         }
@@ -706,7 +718,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "(temp_blks_read + temp_blks_written) / calls",
       "fieldConfig": {
@@ -752,7 +765,7 @@
           "links": [
             {
               "title": "View Query Details",
-              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-source_region=${__field.labels.source_region}&var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
+              "url": "/d/single-query-details-prometheus/single-query-details-prometheus?var-dbname=${__field.labels.dbname}&var-queryid=${__field.labels.queryid}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -803,12 +816,13 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-amazonprometheus-datasource"
+            "type": "grafana-amazonprometheus-datasource",
+            "uid": "${datasource}"
           },
-          "expr": "topk($top_n, \n  (\n    rate(pgwatch_stat_statements_temp_blks_read{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n    +\n    rate(pgwatch_stat_statements_temp_blks_written{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n  )\n  /\n  rate(pgwatch_stat_statements_calls{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval])\n)",
+          "expr": "topk($top_n, \n  (\n    rate(pgwatch_stat_statements_temp_blks_read{dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n    +\n    rate(pgwatch_stat_statements_temp_blks_written{dbname=~\"$dbname\"}[$__rate_interval]) * 8192\n  )\n  /\n  rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$__rate_interval])\n)",
           "instant": false,
           "interval": "3m",
-          "legendFormat": "{{source_region}} / QueryID: {{queryid}}",
+          "legendFormat": "QueryID: {{queryid}}",
           "range": true,
           "refId": "A"
         }
@@ -831,7 +845,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Shared buffer reads from disk vs hits in memory",
       "fieldConfig": {
@@ -919,16 +934,16 @@
       "pluginVersion": "12.3.1",
       "targets": [
         {
-          "expr": "sum by (source_region, dbname) (rate(pgwatch_stat_statements_shared_blks_hit{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_shared_blks_hit{dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
           "interval": "3m",
-          "legendFormat": "{{source_region}} - Buffer cache hits",
+          "legendFormat": "Buffer cache hits",
           "range": true,
           "refId": "A"
         },
         {
-          "expr": "sum by (source_region, dbname) (rate(pgwatch_stat_statements_shared_blks_read{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_shared_blks_read{dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
           "interval": "3m",
-          "legendFormat": "{{source_region}} - Disk reads",
+          "legendFormat": "Disk reads",
           "range": true,
           "refId": "B"
         }
@@ -938,7 +953,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "WAL bytes generated by queries",
       "fieldConfig": {
@@ -1026,9 +1042,9 @@
       "pluginVersion": "12.3.1",
       "targets": [
         {
-          "expr": "sum by (source_region, dbname) (rate(pgwatch_stat_statements_wal_bytes{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]))",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_wal_bytes{dbname=~\"$dbname\"}[$__rate_interval]))",
           "interval": "3m",
-          "legendFormat": "{{source_region}} - WAL bytes/sec",
+          "legendFormat": "WAL bytes/sec",
           "range": true,
           "refId": "A"
         }
@@ -1038,7 +1054,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Temporary file usage indicating spill to disk due to work_mem limitations",
       "fieldConfig": {
@@ -1126,16 +1143,16 @@
       "pluginVersion": "12.3.1",
       "targets": [
         {
-          "expr": "sum by (source_region, dbname) (rate(pgwatch_stat_statements_temp_blks_read{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_temp_blks_read{dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
           "interval": "3m",
-          "legendFormat": "{{source_region}} - Temp read bytes/sec",
+          "legendFormat": "Temp read bytes/sec",
           "range": true,
           "refId": "A"
         },
         {
-          "expr": "sum by (source_region, dbname) (rate(pgwatch_stat_statements_temp_blks_written{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_temp_blks_written{dbname=~\"$dbname\"}[$__rate_interval]) * 8192)",
           "interval": "3m",
-          "legendFormat": "{{source_region}} - Temp write bytes/sec",
+          "legendFormat": "Temp write bytes/sec",
           "range": true,
           "refId": "B"
         }
@@ -1180,39 +1197,28 @@
   "templating": {
     "list": [
       {
-        "current": {
-          "text": [
-            "All"
-          ],
-          "value": [
-            "$__all"
-          ]
-        },
-        "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
-        },
-        "definition": "label_values(pgwatch_stat_statements_calls, source_region)",
+        "current": {},
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": "label_values(pgwatch_stat_statements_calls, source_region)",
+        "query": "grafana-amazonprometheus-datasource",
         "refresh": 1,
         "regex": "",
-        "sort": 1,
-        "type": "query"
+        "type": "datasource"
       },
       {
         "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_stat_statements_calls{source_region=~\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_stat_statements_calls, dbname)",
         "includeAll": false,
         "label": "Database",
         "name": "dbname",
         "options": [],
-        "query": "label_values(pgwatch_stat_statements_calls{source_region=~\"$source_region\"}, dbname)",
+        "query": "label_values(pgwatch_stat_statements_calls, dbname)",
         "refresh": 2,
         "regex": "",
         "sort": 1,

@@ -23,7 +23,8 @@
   "panels": [
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "QPS is an approximation. Requires pg_stat_statements to be installed",
@@ -110,12 +111,13 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
 
       },
           "exemplar": true,
-          "expr": "avg(rate(pgwatch_db_stats_xact_commit{dbname='$dbname', source_region='$source_region'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "avg(rate(pgwatch_db_stats_xact_commit{dbname='$dbname'}[$agg_interval])) + avg(rate(pgwatch_db_stats_xact_rollback{dbname='$dbname'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "TPS",
           "refId": "A"
@@ -125,11 +127,12 @@
 
           
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "avg(rate(pgwatch_stat_statements_calls_calls{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "avg(rate(pgwatch_stat_statements_calls_calls{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "QPS",
@@ -141,7 +144,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -306,22 +310,24 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_total{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_total{dbname='$dbname'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Total",
           "refId": "A"
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_active{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_active{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Active",
@@ -329,11 +335,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(pgwatch_backends_max_connections{dbname='$dbname', source_region='$source_region'})",
+          "expr": "max(pgwatch_backends_max_connections{dbname='$dbname'})",
           "hide": false,
           "interval": "",
           "legendFormat": "max_connections",
@@ -341,11 +348,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_waiting{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_waiting{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Waiting",
@@ -353,11 +361,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_idleintransaction{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_idleintransaction{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Idle in TX",
@@ -365,11 +374,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_db_stats_deadlocks{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_db_stats_deadlocks{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Deadlocks",
@@ -381,7 +391,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "fieldConfig": {
@@ -498,22 +509,24 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_query_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_query_seconds{dbname='$dbname'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest query ",
           "refId": "A"
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_query_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_query_seconds{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Avg. query",
@@ -525,7 +538,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -548,22 +562,24 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_tx_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_tx_seconds{dbname='$dbname'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest TX",
           "refId": "A"
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_tx_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_tx_seconds{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Avg. TX",
@@ -575,7 +591,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -598,22 +615,24 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_session_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_session_seconds{dbname='$dbname'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest session",
           "refId": "A"
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_session_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_session_seconds{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Avg. session",
@@ -625,7 +644,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "\"No data\" means no waiting detected",
@@ -648,22 +668,24 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_longest_waiting_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_longest_waiting_seconds{dbname='$dbname'}[$agg_interval]))",
           "interval": "",
           "legendFormat": "Longest wait duration",
           "refId": "A"
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_avg_waiting_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_avg_waiting_seconds{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "instant": false,
           "interval": "",
@@ -676,7 +698,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -698,11 +721,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(avg_over_time(pgwatch_backends_longest_autovacuum_seconds{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(avg_over_time(pgwatch_backends_longest_autovacuum_seconds{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "AV duration",
@@ -710,11 +734,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(max_over_time(pgwatch_backends_av_workers{dbname='$dbname', source_region='$source_region'}[$agg_interval]))",
+          "expr": "max(max_over_time(pgwatch_backends_av_workers{dbname='$dbname'}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "Active AV workers",
@@ -734,21 +759,17 @@
   ],
   "templating": {
     "list": [
-       {
-        "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
-        },
-        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+      {
+        "current": {},
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "query": "grafana-amazonprometheus-datasource",
         "refresh": 1,
         "regex": "",
-        "sort": 1,
-        "type": "query"
+        "type": "datasource"
       },
       {
         "current": {
@@ -756,14 +777,15 @@
           "value": "demo"
         },
         "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_db_stats_xact_commit, dbname)",
         "includeAll": false,
         "name": "dbname",
         "options": [],
         "query": {
-          "query": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+          "query": "label_values(pgwatch_db_stats_xact_commit, dbname)",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,

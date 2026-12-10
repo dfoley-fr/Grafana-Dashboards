@@ -37,7 +37,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Index scan activity across tables",
       "fieldConfig": {
@@ -122,8 +123,8 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (source_region, index_name, dbname) (rate(pgwatch_index_stats_idx_scan{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])))",
-          "legendFormat": "{{source_region}} / {{dbname}}.{{index_name}} - Scans",
+          "expr": "topk(10, sum by (index_name, dbname) (rate(pgwatch_index_stats_idx_scan{dbname=~\"$dbname\"}[$agg_interval])))",
+          "legendFormat": "{{dbname}}.{{index_name}} - Scans",
           "refId": "A"
         }
       ],
@@ -132,7 +133,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Tuples fetched via index scans",
       "fieldConfig": {
@@ -217,8 +219,8 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (source_region, index_name, dbname) (rate(pgwatch_index_stats_idx_tup_fetch{source_region=~\"$source_region\",dbname=~\"$dbname\"}[$agg_interval])))",
-          "legendFormat": "{{source_region}} / {{dbname}}.{{index_name}} - Tuples fetched",
+          "expr": "topk(10, sum by (index_name, dbname) (rate(pgwatch_index_stats_idx_tup_fetch{dbname=~\"$dbname\"}[$agg_interval])))",
+          "legendFormat": "{{dbname}}.{{index_name}} - Tuples fetched",
           "refId": "A"
         }
       ],
@@ -240,7 +242,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Ratio of tuples read vs fetched (efficiency)",
       "fieldConfig": {
@@ -325,8 +328,8 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (source_region, index_name, dbname) (pgwatch_index_stats_idx_tup_read{source_region=~\"$source_region\",dbname=~\"$dbname\"}) / sum by (source_region, index_name, dbname) (pgwatch_index_stats_idx_tup_fetch{source_region=~\"$source_region\",dbname=~\"$dbname\"} > 0))",
-          "legendFormat": "{{source_region}} / {{dbname}}.{{index_name}} - Read/Fetch ratio",
+          "expr": "topk(10, sum by (index_name, dbname) (pgwatch_index_stats_idx_tup_read{dbname=~\"$dbname\"}) / sum by (index_name, dbname) (pgwatch_index_stats_idx_tup_fetch{dbname=~\"$dbname\"} > 0))",
+          "legendFormat": "{{dbname}}.{{index_name}} - Read/Fetch ratio",
           "refId": "A"
         }
       ],
@@ -335,7 +338,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Index sizes in bytes",
       "fieldConfig": {
@@ -420,8 +424,8 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (source_region, index_name, dbname) (pgwatch_index_stats_index_size_b{source_region=~\"$source_region\",dbname=~\"$dbname\"}))",
-          "legendFormat": "{{source_region}} / {{dbname}}.{{index_name}} - Size",
+          "expr": "topk(10, sum by (index_name, dbname) (pgwatch_index_stats_index_size_b{dbname=~\"$dbname\"}))",
+          "legendFormat": "{{dbname}}.{{index_name}} - Size",
           "refId": "A"
         }
       ],
@@ -443,7 +447,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Invalid indexes that need attention",
       "fieldConfig": {
@@ -509,8 +514,8 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "sum by (source_region, object_name, dbname) (metrics_recommendations_index_size_b{source_region=~\"$source_region\",dbname=~\"$dbname\", issue_type=\"invalid\"})",
-          "legendFormat": "{{source_region}} / {{dbname}}.{{object_name}} - Invalid",
+          "expr": "sum by (object_name, dbname) (metrics_recommendations_index_size_b{dbname=~\"$dbname\", issue_type=\"invalid\"})",
+          "legendFormat": "{{dbname}}.{{object_name}} - Invalid",
           "refId": "A"
         }
       ],
@@ -519,7 +524,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Unused indexes with zero scans",
       "fieldConfig": {
@@ -603,8 +609,8 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (source_region, object_name, dbname) (metrics_recommendations_index_size_b{source_region=~\"$source_region\",dbname=~\"$dbname\", issue_type=\"unused\"}))",
-          "legendFormat": "{{source_region}} / {{dbname}}.{{object_name}} - Unused size",
+          "expr": "topk(10, sum by (object_name, dbname) (metrics_recommendations_index_size_b{dbname=~\"$dbname\", issue_type=\"unused\"}))",
+          "legendFormat": "{{dbname}}.{{object_name}} - Unused size",
           "refId": "A"
         }
       ],
@@ -626,7 +632,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
       },
       "description": "Index classification by type and role",
       "fieldConfig": {
@@ -675,23 +682,23 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "count by (source_region, dbname) (pgwatch_index_stats_is_pk_int{source_region=~\"$source_region\",dbname=~\"$dbname\"} == 1)",
-          "legendFormat": "{{source_region}} / {{dbname}} - Primary Key indexes",
+          "expr": "count by (dbname) (pgwatch_index_stats_is_pk_int{dbname=~\"$dbname\"} == 1)",
+          "legendFormat": "{{dbname}} - Primary Key indexes",
           "refId": "A"
         },
         {
-          "expr": "count by (source_region, dbname) (pgwatch_index_stats_is_uq_or_exc{source_region=~\"$source_region\",dbname=~\"$dbname\"} == 1)",
-          "legendFormat": "{{source_region}} / {{dbname}} - Unique/Exclusion indexes",
+          "expr": "count by (dbname) (pgwatch_index_stats_is_uq_or_exc{dbname=~\"$dbname\"} == 1)",
+          "legendFormat": "{{dbname}} - Unique/Exclusion indexes",
           "refId": "B"
         },
         {
-          "expr": "count by (source_region, dbname) (pgwatch_index_stats_is_invalid_int{source_region=~\"$source_region\",dbname=~\"$dbname\"} == 1)",
-          "legendFormat": "{{source_region}} / {{dbname}} - Invalid indexes",
+          "expr": "count by (dbname) (pgwatch_index_stats_is_invalid_int{dbname=~\"$dbname\"} == 1)",
+          "legendFormat": "{{dbname}} - Invalid indexes",
           "refId": "C"
         },
         {
-          "expr": "count by (source_region, dbname) (pgwatch_index_stats_idx_scan{source_region=~\"$source_region\",dbname=~\"$dbname\"} == 0 and pgwatch_index_stats_is_pk_int{source_region=~\"$source_region\",dbname=~\"$dbname\"} == 0)",
-          "legendFormat": "{{source_region}} / {{dbname}} - Unused indexes",
+          "expr": "count by (dbname) (pgwatch_index_stats_idx_scan{dbname=~\"$dbname\"} == 0 and pgwatch_index_stats_is_pk_int{dbname=~\"$dbname\"} == 0)",
+          "legendFormat": "{{dbname}} - Unused indexes",
           "refId": "D"
         }
       ],
@@ -708,31 +715,16 @@
   "templating": {
     "list": [
       {
-        "current": {
-          "selected": true,
-          "text": [
-            "All"
-          ],
-          "value": [
-            "$__all"
-          ]
-        },
-        "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
-        },
-        "definition": "label_values(pgwatch_index_stats_idx_scan, source_region)",
-        "hide": 0,
+        "current": {},
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": "label_values(pgwatch_index_stats_idx_scan, source_region)",
+        "query": "grafana-amazonprometheus-datasource",
         "refresh": 1,
         "regex": "",
-        "skipUrlSync": false,
-        "sort": 1,
-        "type": "query"
+        "type": "datasource"
       },
       {
         "current": {
@@ -745,16 +737,17 @@
           ]
         },
         "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_index_stats_idx_scan{source_region=~\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_index_stats_idx_scan, dbname)",
         "hide": 0,
         "includeAll": false,
         "label": "Database",
         "multi": false,
         "name": "dbname",
         "options": [],
-        "query": "label_values(pgwatch_index_stats_idx_scan{source_region=~\"$source_region\"}, dbname)",
+        "query": "label_values(pgwatch_index_stats_idx_scan, dbname)",
         "refresh": 2,
         "regex": "",
         "skipUrlSync": false,

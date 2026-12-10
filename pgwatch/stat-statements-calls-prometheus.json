@@ -37,7 +37,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Total queries per second across all databases",
@@ -124,7 +125,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
           "legendFormat": "{{dbname}} - QPS",
           "refId": "A"
         }
@@ -134,7 +135,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Current QPS summary",
@@ -193,12 +195,12 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "sum(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
+          "expr": "sum(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
           "legendFormat": "Total QPS",
           "refId": "A"
         },
         {
-          "expr": "avg(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
+          "expr": "avg(rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
           "legendFormat": "Avg QPS per Query",
           "refId": "B"
         }
@@ -221,7 +223,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Most frequently called queries",
@@ -328,21 +331,21 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "topk(20, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(20, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval])))",
           "format": "table",
           "instant": true,
           "legendFormat": "Calls/sec",
           "refId": "A"
         },
         {
-          "expr": "pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}",
+          "expr": "pgwatch_stat_statements_calls{dbname=~\"$dbname\"}",
           "format": "table",
           "instant": true,
           "legendFormat": "Total Calls",
           "refId": "B"
         },
         {
-          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}",
+          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\"}",
           "format": "table",
           "instant": true,
           "legendFormat": "Avg Time (ms)",
@@ -396,7 +399,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Query call rate trends over time",
@@ -482,7 +486,7 @@
       },
       "targets": [
         {
-          "expr": "topk(5, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(5, sum by (queryid, dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}} - Query {{queryid}}",
           "refId": "A"
         }
@@ -492,7 +496,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Query call distribution by database",
@@ -549,7 +554,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]))",
+          "expr": "sum by (dbname) (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]))",
           "legendFormat": "{{dbname}}",
           "refId": "A"
         }
@@ -572,7 +577,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Queries with unusually high call counts but low total time",
@@ -683,28 +689,28 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "topk(15, (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]) / (rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval]) + 0.01)) > 10)",
+          "expr": "topk(15, (rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval]) / (rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\"}[$agg_interval]) + 0.01)) > 10)",
           "format": "table",
           "instant": true,
           "legendFormat": "Efficiency Ratio",
           "refId": "A"
         },
         {
-          "expr": "rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])",
+          "expr": "rate(pgwatch_stat_statements_calls{dbname=~\"$dbname\"}[$agg_interval])",
           "format": "table",
           "instant": true,
           "legendFormat": "Calls/sec",
           "refId": "B"
         },
         {
-          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}",
+          "expr": "pgwatch_stat_statements_mean_time{dbname=~\"$dbname\"}",
           "format": "table",
           "instant": true,
           "legendFormat": "Avg Time (ms)",
           "refId": "C"
         },
         {
-          "expr": "rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])",
+          "expr": "rate(pgwatch_stat_statements_total_time{dbname=~\"$dbname\"}[$agg_interval])",
           "format": "table",
           "instant": true,
           "legendFormat": "Total Time (ms/sec)",
@@ -753,21 +759,17 @@
   ],
   "templating": {
     "list": [
-       {
-        "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
-        },
-        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+      {
+        "current": {},
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "query": "grafana-amazonprometheus-datasource",
         "refresh": 1,
         "regex": "",
-        "sort": 1,
-        "type": "query"
+        "type": "datasource"
       },
       {
         "current": {
@@ -776,16 +778,17 @@
           "value": "$__all"
         },
         "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_stat_statements_calls{source_region=\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_stat_statements_calls, dbname)",
         "hide": 0,
         "includeAll": false,
         "label": "Database",
         "multi": false,
         "name": "dbname",
         "options": [],
-        "query": "label_values(pgwatch_stat_statements_calls{source_region=\"$source_region\"}, dbname)",
+        "query": "label_values(pgwatch_stat_statements_calls, dbname)",
         "refresh": 1,
         "regex": "",
         "skipUrlSync": false,

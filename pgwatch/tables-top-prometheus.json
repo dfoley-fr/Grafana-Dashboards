@@ -23,7 +23,8 @@
   "panels": [
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "i.e. including indexes",
@@ -44,7 +45,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -90,11 +91,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(topk($top, pgwatch_table_stats_total_relation_size_b{dbname='$dbname', source_region='$source_region'})) by (table_full_name)",
+          "expr": "max(topk($top, pgwatch_table_stats_total_relation_size_b{dbname='$dbname'})) by (table_full_name)",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -123,7 +125,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "i.e. excluding indexes, but including TOAST + VM + FSM",
@@ -144,7 +147,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -189,11 +192,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(topk($top, pgwatch_table_stats_table_size_b{dbname='$dbname', source_region='$source_region'})) by (table_full_name)",
+          "expr": "max(topk($top, pgwatch_table_stats_table_size_b{dbname='$dbname'})) by (table_full_name)",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -222,7 +226,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -243,7 +248,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -289,12 +294,13 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "topk(3, max(delta(pgwatch_table_stats_total_relation_size_b{dbname='$dbname', source_region='$source_region'}[$__interval])) by (table_full_name))",
+          "expr": "topk(3, max(delta(pgwatch_table_stats_total_relation_size_b{dbname='$dbname'}[$__interval])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": false,
@@ -322,7 +328,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "fieldConfig": {
@@ -342,7 +349,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -388,11 +395,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname', source_region='$source_region', table_size_cardinality_mb=~\"3|4|5|6|7|8|9\"}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname', table_size_cardinality_mb=~\"3|4|5|6|7|8|9\"}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -421,7 +429,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Blocks read from file system. Note that some of those reads come from the kernel buffercache still.",
@@ -441,7 +450,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -487,11 +496,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
+          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -520,7 +530,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Blocks read from file system. Note that some of those reads come from the kernel buffercache still.",
@@ -540,7 +551,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -586,11 +597,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
+          "expr": "8192 * topk($top, max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname'}[$__range])) by (table_full_name) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -619,7 +631,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -639,7 +652,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -685,11 +698,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -718,7 +732,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -738,7 +753,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -796,11 +811,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -829,7 +845,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -849,7 +866,7 @@
             {
               "targetBlank": true,
               "title": "Click to open  table in 'Table details'",
-              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}&var-source_region=$source_region"
+              "url": "/dashboard/db/table-details?orgId=1&var-dbname=$dbname&var-table=${__value.text}&${__url_time_range}"
             }
           ],
           "mappings": [],
@@ -895,11 +912,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname', source_region='$source_region'}[$__range])) by (table_full_name))",
+          "expr": "topk($top, max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname'}[$__range])) by (table_full_name))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -936,21 +954,17 @@
   ],
   "templating": {
     "list": [
-       {
-        "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
-        },
-        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+      {
+        "current": {},
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "query": "grafana-amazonprometheus-datasource",
         "refresh": 1,
         "regex": "",
-        "sort": 1,
-        "type": "query"
+        "type": "datasource"
       },
       {
         "current": {
@@ -958,14 +972,15 @@
           "value": "demo"
         },
         "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_db_stats_xact_commit, dbname)",
         "includeAll": false,
         "name": "dbname",
         "options": [],
         "query": {
-          "query": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+          "query": "label_values(pgwatch_db_stats_xact_commit, dbname)",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,

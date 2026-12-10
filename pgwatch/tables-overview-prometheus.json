@@ -37,7 +37,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Table scan activity: sequential vs index scans",
@@ -123,12 +124,12 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Seq scans",
           "refId": "A"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_idx_scan{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_idx_scan{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Idx scans",
           "refId": "B"
         }
@@ -138,7 +139,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Tuple operations: inserts, updates, deletes",
@@ -224,17 +226,17 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_n_tup_ins{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_n_tup_ins{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Inserts",
           "refId": "A"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_n_tup_upd{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_n_tup_upd{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Updates",
           "refId": "B"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_n_tup_del{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_n_tup_del{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Deletes",
           "refId": "C"
         }
@@ -244,7 +246,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Live vs dead tuples ratio",
@@ -330,12 +333,12 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_n_live_tup{dbname=~\"$dbname\", source_region=~\"$source_region\"}))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_n_live_tup{dbname=~\"$dbname\"}))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Live tuples",
           "refId": "A"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_n_dead_tup{dbname=~\"$dbname\", source_region=~\"$source_region\"}))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_n_dead_tup{dbname=~\"$dbname\"}))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Dead tuples",
           "refId": "B"
         }
@@ -345,7 +348,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Table sizes in bytes",
@@ -431,12 +435,12 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_table_size_b{dbname=~\"$dbname\", source_region=~\"$source_region\"}))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_table_size_b{dbname=~\"$dbname\"}))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Table size",
           "refId": "A"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_total_relation_size_b{dbname=~\"$dbname\", source_region=~\"$source_region\"}))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (pgwatch_table_stats_total_relation_size_b{dbname=~\"$dbname\"}))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Total size",
           "refId": "B"
         }
@@ -459,7 +463,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Vacuum and analyze operations",
@@ -545,22 +550,22 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_vacuum_count{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_vacuum_count{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Manual vacuum",
           "refId": "A"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_autovacuum_count{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_autovacuum_count{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Autovacuum",
           "refId": "B"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_analyze_count{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_analyze_count{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Manual analyze",
           "refId": "C"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_autoanalyze_count{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_autoanalyze_count{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Autoanalyze",
           "refId": "D"
         }
@@ -570,7 +575,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Time spent on maintenance operations",
@@ -656,22 +662,22 @@
       },
       "targets": [
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_vacuum_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_vacuum_time{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Vacuum time",
           "refId": "A"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_autovacuum_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_autovacuum_time{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Autovacuum time",
           "refId": "B"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_analyze_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_analyze_time{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Analyze time",
           "refId": "C"
         },
         {
-          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_autoanalyze_time{dbname=~\"$dbname\", source_region=~\"$source_region\"}[$agg_interval])))",
+          "expr": "topk(10, sum by (table_full_name, dbname) (rate(pgwatch_table_stats_total_autoanalyze_time{dbname=~\"$dbname\"}[$agg_interval])))",
           "legendFormat": "{{dbname}}.{{table_full_name}} - Autoanalyze time",
           "refId": "D"
         }
@@ -688,21 +694,17 @@
   ],
   "templating": {
     "list": [
-       {
-        "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
-        },
-        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+      {
+        "current": {},
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "query": "grafana-amazonprometheus-datasource",
         "refresh": 1,
         "regex": "",
-        "sort": 1,
-        "type": "query"
+        "type": "datasource"
       },
       {
         "current": {
@@ -711,16 +713,17 @@
           "value": "postgres"
         },
         "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_db_stats_xact_commit, dbname)",
         "hide": 0,
         "includeAll": false,
         "label": "Database",
         "multi": false,
         "name": "dbname",
         "options": [],
-        "query": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+        "query": "label_values(pgwatch_db_stats_xact_commit, dbname)",
         "refresh": 1,
         "regex": "",
         "skipUrlSync": false,

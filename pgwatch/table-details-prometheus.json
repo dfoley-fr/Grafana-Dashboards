@@ -23,7 +23,8 @@
   "panels": [
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "fieldConfig": {
@@ -109,22 +110,24 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_n_tup_ins{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval]))",
           "interval": "",
           "legendFormat": "INS",
           "refId": "A"
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_n_tup_upd{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "UPD",
@@ -132,11 +135,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_n_tup_del{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "DEL",
@@ -148,7 +152,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "fieldConfig": {
@@ -234,11 +239,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "max(increase(pgwatch_table_stats_seq_scan{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval]))",
           "interval": "",
           "legendFormat": "seq_scan",
           "refId": "A"
@@ -249,7 +255,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -336,22 +343,24 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(pgwatch_table_stats_table_size_b{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"})",
+          "expr": "max(pgwatch_table_stats_table_size_b{dbname='$dbname', table_full_name=\"$table\"})",
           "interval": "",
           "legendFormat": "table_size",
           "refId": "A"
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "max(pgwatch_table_stats_total_relation_size_b{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"})",
+          "expr": "max(pgwatch_table_stats_total_relation_size_b{dbname='$dbname', table_full_name=\"$table\"})",
           "hide": false,
           "interval": "",
           "legendFormat": "total_relation_size",
@@ -363,7 +372,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "",
@@ -473,12 +483,13 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "100 * increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]) / (increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]) + increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval]))",
+          "expr": "100 * increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval]) / (increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval]) + increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval]))",
           "hide": false,
           "interval": "",
           "legendFormat": "heap",
@@ -487,11 +498,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "100 * max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) / max((increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])))",
+          "expr": "100 * max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])) / max((increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "idx",
@@ -499,11 +511,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "100 * max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])))",
+          "expr": "100 * max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "toast",
@@ -511,11 +524,12 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "100 * max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$agg_interval])))",
+          "expr": "100 * max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])) / (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$agg_interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "tidx",
@@ -527,7 +541,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Amount of block data read from the table, including cache and TOAST",
@@ -635,12 +650,13 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_heap_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_heap_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$__interval])))",
           "interval": "",
           "legendFormat": "heap",
           "range": true,
@@ -648,12 +664,13 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_idx_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_idx_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$__interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "idx",
@@ -662,12 +679,13 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_toast_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_toast_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$__interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "toast",
@@ -676,12 +694,13 @@
         },
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "8192 * (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}[$__interval])))",
+          "expr": "8192 * (max(increase(pgwatch_table_io_stats_tidx_blks_hit{dbname='$dbname', table_full_name=\"$table\"}[$__interval])) + max(increase(pgwatch_table_io_stats_tidx_blks_read{dbname='$dbname', table_full_name=\"$table\"}[$__interval])))",
           "hide": false,
           "interval": "",
           "legendFormat": "tidx",
@@ -694,7 +713,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Including both manual VACUUM and AUTOVACUUM",
@@ -749,11 +769,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "pgwatch_table_stats_seconds_since_last_vacuum{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}",
+          "expr": "pgwatch_table_stats_seconds_since_last_vacuum{dbname='$dbname', table_full_name=\"$table\"}",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -765,7 +786,8 @@
     },
     {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
       "description": "Including both manual ANALYZE and AUTOVACUUM",
@@ -820,11 +842,12 @@
       "targets": [
         {
       "datasource": {
-        "type": "grafana-amazonprometheus-datasource"
+        "type": "grafana-amazonprometheus-datasource",
+        "uid": "${datasource}"
        
       },
           "exemplar": true,
-          "expr": "pgwatch_table_stats_seconds_since_last_analyze{dbname='$dbname', source_region=\"$source_region\", table_full_name=\"$table\"}",
+          "expr": "pgwatch_table_stats_seconds_since_last_analyze{dbname='$dbname', table_full_name=\"$table\"}",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -844,21 +867,17 @@
   ],
   "templating": {
     "list": [
-       {
-        "datasource": {
-          "type": "grafana-amazonprometheus-datasource"
-        },
-        "definition": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+      {
+        "current": {},
         "includeAll": false,
-        "label": "Source Region",
+        "label": "Data source",
         "multi": false,
-        "name": "source_region",
+        "name": "datasource",
         "options": [],
-        "query": "label_values(pgwatch_db_stats_xact_commit, source_region)",
+        "query": "grafana-amazonprometheus-datasource",
         "refresh": 1,
         "regex": "",
-        "sort": 1,
-        "type": "query"
+        "type": "datasource"
       },
       {
         "current": {
@@ -866,15 +885,15 @@
           "value": "demo"
         },
         "datasource": {
-          "default": true,
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+        "definition": "label_values(pgwatch_db_stats_xact_commit, dbname)",
         "includeAll": false,
         "name": "dbname",
         "options": [],
         "query": {
-          "query": "label_values(pgwatch_db_stats_xact_commit{source_region=\"$source_region\"}, dbname)",
+          "query": "label_values(pgwatch_db_stats_xact_commit, dbname)",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,
@@ -888,15 +907,15 @@
           "value": "pgwatch.metric"
         },
         "datasource": {
-          "default": true,
-          "type": "grafana-amazonprometheus-datasource"
+          "type": "grafana-amazonprometheus-datasource",
+          "uid": "${datasource}"
         },
-        "definition": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\", source_region=~\"$source_region\"}, table_full_name) ",
+        "definition": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\"}, table_full_name) ",
         "includeAll": false,
         "name": "table",
         "options": [],
         "query": {
-          "query": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\", source_region=~\"$source_region\"}, table_full_name) ",
+          "query": "label_values(pgwatch_table_stats_seq_scan{dbname=~\"$dbname\"}, table_full_name) ",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,
